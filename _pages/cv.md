@@ -11,23 +11,23 @@ redirect_from:
 
 ## Education
 
-* Habilitation Candidate, Technical University of Munich, 2027 (expected graduation)
+* Habilitation Candidate, [Technical University of Munich](https://www.tum.de/en/), 2027 (expected graduation)
   * Thesis: _Advanced Design Automation and Simulation for Atomic-Scale Computing_
-* Ph.D. in Computer Science (_summa cum laude_), University of Bremen, 2021
+* Ph.D. in Computer Science (_summa cum laude_), [University of Bremen](https://www.uni-bremen.de/en/), 2021
   * Thesis: _Design Automation for Field-coupled Nanotechnologies_
-* M.Sc. in Computer Science, University of Bremen, 2016
+* M.Sc. in Computer Science, [University of Bremen](https://www.uni-bremen.de/en/), 2016
   * Specialization in _Safety, Security, and Quality_
   * Thesis: _Exact Synthesis of Abstraction-Level-Independent Logic Networks_
-* B.Sc. in Computer Science, University of Bremen, 2015
+* B.Sc. in Computer Science, [University of Bremen](https://www.uni-bremen.de/en/), 2015
   * Thesis: _Optimization of Quantum Circuits for Linear Nearest Neighbor Architectures_
 
 ## Work Experience
 
-* Since 2025: Senior Quantum Software Engineer at the Munich Quantum Software Company (MQSC)
+* Since 2025: Senior Quantum Software Engineer at the [Munich Quantum Software Company (MQSC)](https://mq.sc/)
   * Industrial-strength software for quantum computers
   * HPCQC integration
 
-* Since 2021: Postdoctoral Researcher at the Technical University of Munich (TUM)
+* Since 2021: Postdoctoral Researcher at the [Technical University of Munich (TUM)](https://www.tum.de/en/)
   * Design Automation for post-CMOS Emerging Nanotechnologies
   * Logic Synthesis & Physical Design
   * Silicon Photonics
@@ -36,24 +36,24 @@ redirect_from:
   * Teaching undergraduate and graduate courses (cf. [teaching experience](https://marcelwa.github.io/teaching/))
   * Supervisor: Prof. Dr. Robert Wille, _Chair for Design Automation_
 
-* 2024: Substitute Professor at the University of Bremen
+* 2024: Substitute Professor at the [University of Bremen](https://www.uni-bremen.de/en/)
   * Teaching graduate courses (cf. [teaching experience](https://marcelwa.github.io/teaching/))
   
-* 2016--2021: Researcher and Ph.D. student at University of Bremen
+* 2016--2021: Researcher and Ph.D. student at [University of Bremen](https://www.uni-bremen.de/en/)
   * Physical design of post-CMOS Emerging Nanotechnologies
   * Verification of CRAM plans for PR2 robots at the collaborative research center EASE
   * Teaching undergraduate courses (cf. [teaching experience](https://marcelwa.github.io/teaching/)) and supervising Bachelor's and Master's theses
   * Supervisor: Prof. Dr. Rolf Drechsler, _Research Group of Computer Architecture_
 
-* 2015--2016: Independent Study at University of Bremen
+* 2015--2016: Independent Study at [University of Bremen](https://www.uni-bremen.de/en/)
   * Reactive system synthesis from LTL specifications using Satisfiability Modulo Theories (SMT)
   * Supervisor: Prof. Dr. Rüdiger Ehlers, _Modelling of Technical Systems Research Group_
 
-* 2015--2016: Research Assistant at German Research Center for Artificial Intelligence (DFKI)
+* 2015--2016: Research Assistant at [German Research Center for Artificial Intelligence (DFKI)](https://www.dfki.de/en/web/)
   * Formal verification of access control systems
   * Supervisor: Prof. Dr. Christoph Lüth, _Cyber Physical Systems_
 
-* 2013--2015: Student Tutor / Teaching Assistant at University of Bremen
+* 2013--2015: Student Tutor / Teaching Assistant at [University of Bremen](https://www.uni-bremen.de/en/)
   * Practical Computer Science 1
     * Java basics, object-oriented programming, algorithms and data structures
     * Supervisor: Dr. Karsten Hölscher, _Software Engineering Group_
@@ -162,6 +162,11 @@ redirect_from:
   * Implementation of the Quantum Device Management Interface (QDMI) for IQM's quantum computing hardware, the standard interface connecting HPC software stacks to quantum backends
   * Enables the HPCQC integration case study demonstrated on real IQM hardware (cf. the [paper](https://marcelwa.github.io/files/2026_010.pdf))
   * Co-maintain the repository: reviewing contributions and keeping the integration current with both QDMI and IQM's hardware interfaces
+
+* Since 2026: Contributor and co-maintainer of the [IBM QDMI Device](https://github.com/munich-quantum-software/ibm-qdmi-device/)
+  * Implementation of the Quantum Device Management Interface (QDMI) for IBM quantum computers, connecting QDMI-enabled software to IBM quantum backends
+  * Supports device calibration queries and quantum job submission, with optional Qiskit and PennyLane integrations
+  * Co-maintain the repository and keep the integration current with QDMI and IBM's interfaces
 
 ## Professional Service
 
