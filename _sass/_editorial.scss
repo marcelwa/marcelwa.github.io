@@ -202,6 +202,31 @@ strong, b { font-weight: 620; }
 .directory > h2 a { text-decoration: none; &:hover { text-decoration: underline; } }
 .directory > p { max-width: 72ch; }
 
+// Individual talks use the date column and reading width of the talks list.
+.talk {
+  h1 { margin: .45em 0 .75em; text-wrap: balance; }
+  .talk-venue { font-weight: 570; color: var(--ink); }
+  .activity > time { font-variant-numeric: tabular-nums; }
+  nav .activity { padding-block: 1rem; }
+  nav a { display: block; font-weight: 570; text-decoration: none; &:hover { text-decoration: underline; } }
+}
+.talk-share {
+  summary { width: fit-content; cursor: pointer; color: var(--accent); font-weight: 570; font-size: .91rem; }
+  summary:hover { text-decoration: underline; }
+  .page__share { margin-top: .5em; padding: 0; border: 0; }
+  .page__share-title { display: none; }
+  .page__share .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    gap: .3em;
+    padding: 0 .4em;
+    color: var(--accent) !important;
+  }
+}
+
 // Keep heading IDs as jump targets without tab stops for empty Kramdown links.
 .directory, .cv-text {
   :is(h2, h3)[id] > a[href^="#"]:empty { display: none; }
@@ -343,6 +368,7 @@ strong, b { font-weight: 620; }
   .profile-body { display: block; padding-top: 1.45rem; }
   .profile-body aside { margin-top: 1.9rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
   .paper-year, .activity { display: block; padding: 1rem 0; }
+  .talk h1 { font-size: clamp(1.7rem, 7vw, 2rem); }
   .paper-year > h2, .activity > span, .activity > time { display: block; margin-bottom: .6rem; }
   .paper-filters { gap: .55rem; }
   .paper-filters select { flex: 1; min-width: 0; }
