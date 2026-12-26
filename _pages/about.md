@@ -1,4 +1,5 @@
 ---
+layout: profile
 permalink: /
 title: "About me"
 excerpt: "About me"

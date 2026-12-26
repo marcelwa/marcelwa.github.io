@@ -1,29 +1,18 @@
-{% include base_path %}
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == '/' or page.url == '/index.html' %}selected{% endif %}">
-            <a href="{{ base_path }}/">{{ site.title }}</a>
-          </li>
-          {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-            {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item {% if page.url contains link.url and link.url != '/' %}selected{% endif %}">
-              <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
-            </li>
-          {% endfor %}
-          <li id="theme-toggle" class="masthead__menu-item persist tail">
-            <button type="button" aria-label="Toggle color theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></button>
-          </li>
-        </ul>
-        <button class="greedy-nav__toggle" type="button" aria-label="Toggle navigation"><span class="navicon"></span></button>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
+<header class="site-header">
+  <nav aria-label="Main" id="site-nav">
+    <a class="monogram" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">MW</a>
+    <button class="menu-switch" type="button" aria-controls="sections" aria-expanded="false">Menu</button>
+    <div id="sections">
+      {% for link in site.data.navigation.main %}
+        {% assign section = link.url | remove: '/' %}
+        <a href="{{ link.url | relative_url }}"{% if page.url == link.url or page.collection == section %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {% endfor %}
     </div>
-  </div>
-</div>
+    <button id="theme-toggle" type="button" aria-label="Toggle color theme">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="moon" d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+      </svg>
+    </button>
+  </nav>
+</header>

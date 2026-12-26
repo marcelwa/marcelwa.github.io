@@ -1,0 +1,49 @@
+{% assign publications = site.publications | sort: 'date' | reverse %}
+{% assign years = publications | group_by_exp: "paper", "paper.date | date: '%Y'" %}
+<div class="paper-filters" hidden>
+  <input type="search" aria-label="Search publications" placeholder="Search titles, abstracts and venues">
+  <select aria-label="Publication year">
+    <option value="">All years</option>
+    {% for year in years %}<option>{{ year.name }}</option>{% endfor %}
+  </select>
+  <select aria-label="Publication type">
+    <option value="">All types</option>
+    <option value="conference">Conference papers</option>
+    <option value="journal">Journal articles</option>
+    <option value="workshop">Workshop papers</option>
+    <option value="preprint">Preprints</option>
+  </select>
+  <button type="button" disabled>Reset</button>
+</div>
+<p class="result-count" role="status"></p>
+{% for year in years %}
+<section class="paper-year" data-year="{{ year.name }}">
+  <h2>{{ year.name }}</h2>
+  <div>
+    {% for paper in year.items %}
+      {% assign venue = paper.venue %}
+      {% if venue == 'arXiv' %}
+        {% assign type = 'preprint' %}
+      {% elsif venue contains 'Workshop' %}
+        {% assign type = 'workshop' %}
+      {% elsif venue contains 'Transactions' or venue contains 'Journal' or venue contains 'Microprocessors' or venue == 'Design & Test' %}
+        {% assign type = 'journal' %}
+      {% else %}
+        {% assign type = 'conference' %}
+      {% endif %}
+      <article class="record" data-type="{{ type }}">
+        <h3><a href="{{ paper.url | relative_url }}">{{ paper.title | markdownify | strip_html }}</a></h3>
+        <p>{{ venue }}</p>
+        <div class="paper-actions">
+          {% if paper.paperurl %}<a href="{{ paper.paperurl | replace: 'http://marcelwa.github.io/', 'https://marcelwa.github.io/' }}">PDF</a>{% endif %}
+          <details>
+            <summary>Abstract</summary>
+            <div class="abstract">{{ paper.content | split: '<p>Download ' | first }}</div>
+          </details>
+        </div>
+        {% if paper.citation %}<details><summary>Citation</summary><p>{{ paper.citation }}</p></details>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}

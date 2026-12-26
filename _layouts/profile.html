@@ -1,0 +1,42 @@
+---
+layout: default
+---
+{% assign author = site.author %}
+<main id="main" class="profile">
+  <header class="introduction">
+    <img src="{{ author.avatar | prepend: '/images/' | relative_url }}" alt="{{ author.name }}" width="228" height="228" fetchpriority="high">
+    <div class="identity">
+      <h1>{{ author.name }}</h1>
+      <p>Postdoctoral Researcher at <a href="https://www.tum.de/en/">TUM</a><br>
+      Senior Quantum Software Engineer at <a href="https://mq.sc/">MQSC</a></p>
+      <p class="location">{{ author.location }}</p>
+    </div>
+    <nav class="profiles" aria-label="Contact and profiles">
+      <a href="mailto:{{ author.email }}"><i aria-hidden="true" class="far fa-envelope"></i>Email</a>
+      <a href="{{ author.googlescholar }}"><i aria-hidden="true" class="ai ai-google-scholar"></i>Google Scholar</a>
+      <a href="{{ author.orcid }}"><i aria-hidden="true" class="ai ai-orcid"></i>ORCID</a>
+      <a href="{{ author.researchgate }}"><i aria-hidden="true" class="fab fa-researchgate"></i>ResearchGate</a>
+      <a href="https://github.com/{{ author.github }}"><i aria-hidden="true" class="fab fa-github"></i>GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ author.linkedin }}"><i aria-hidden="true" class="fab fa-linkedin"></i>LinkedIn</a>
+    </nav>
+  </header>
+  <div class="profile-body">
+    <article>
+      <h2>{{ page.title }}</h2>
+      {{ content }}
+      <a class="more" href="{{ '/cv/' | relative_url }}">Curriculum vitae</a>
+    </article>
+    <aside aria-label="Recent publications">
+      <h2>Recent publications</h2>
+      {% assign recent = site.publications | sort: 'date' | reverse | group_by: 'title' %}
+      {% for group in recent limit:3 %}
+        {% assign paper = group.items.first %}
+        <article>
+          <h3><a href="{{ paper.url | relative_url }}">{{ paper.title }}</a></h3>
+          <p>{{ paper.venue }}, {{ paper.date | date: "%Y" }}</p>
+        </article>
+      {% endfor %}
+      <a class="more" href="{{ '/publications/' | relative_url }}">All publications</a>
+    </aside>
+  </div>
+</main>

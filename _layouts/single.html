@@ -47,9 +47,11 @@ layout: default
       <section class="page__content" itemprop="text">
         {{ content }}
 
+        {% assign paper_link = page.paperurl %}
+        {% if paper_link and content contains paper_link %}{% assign paper_link = nil %}{% endif %}
         {% include /components/citations.html
             citation=page.citation
-            paperurl=page.paperurl
+            paperurl=paper_link
             slidesurl=page.slidesurl
             bibtexurl=page.bibtexurl
         %}         

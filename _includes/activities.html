@@ -1,0 +1,19 @@
+{% for item in include.items reversed %}
+  <article class="activity">
+    {% if item.collection == 'talks' %}
+      <time datetime="{{ item.date | date: '%F' }}">{{ item.date | date: '%-d %B %Y' }}</time>
+    {% else %}
+      <span>{{ item.type }}</span>
+    {% endif %}
+    <div class="record">
+      <h2><a href="{{ item.url | relative_url }}">{{ item.title | markdownify | strip_html }}</a></h2>
+      <p>{% if item.collection == 'talks' %}{{ item.type }} at {% endif %}{{ item.venue }}{% if item.collection == 'talks' %}, {{ item.location }}{% endif %}</p>
+      {% if item.content != empty %}
+        <details>
+          <summary>{% if item.collection == 'talks' %}Abstract{% else %}Course description{% endif %}</summary>
+          <div class="abstract">{{ item.content }}</div>
+        </details>
+      {% endif %}
+    </div>
+  </article>
+{% endfor %}

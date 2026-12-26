@@ -20,10 +20,8 @@ function setTheme(theme) {
 
   if (use_theme === "dark") {
     $("html").attr("data-theme", "dark");
-    $("#theme-icon").removeClass("fa-sun").addClass("fa-moon");
   } else if (use_theme === "light") {
     $("html").removeAttr("data-theme");
-    $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
   }
 }
 
@@ -154,3 +152,81 @@ $(document).ready(function () {
   });
 
 });
+
+// Keep all entries available in the HTML, including to readers without JavaScript.
+const filters = document.querySelector('.paper-filters');
+if (filters) {
+  const [query, year, type, reset] = filters.children;
+  const status = document.querySelector('.result-count');
+  const sections = [...document.querySelectorAll('.paper-year')];
+  const papers = [...document.querySelectorAll('.paper-year article')].map(element => ({
+    element,
+    year: element.closest('.paper-year').dataset.year,
+    text: element.textContent.toLowerCase().replace(/\s+/g, ' ')
+  }));
+
+  function filterPapers() {
+    const words = query.value.toLowerCase().trim().split(/\s+/);
+    let count = 0;
+    for (const paper of papers) {
+      const match = (!year.value || year.value === paper.year)
+        && (!type.value || type.value === paper.element.dataset.type)
+        && words.every(word => paper.text.includes(word));
+      paper.element.hidden = !match;
+      if (match) count++;
+    }
+    for (const section of sections) {
+      section.hidden = !section.querySelector('article:not([hidden])');
+    }
+    reset.disabled = !(query.value || year.value || type.value);
+    status.textContent = reset.disabled ? '' : count === 0 ? 'No matching publications.'
+      : count + (count === 1 ? ' publication' : ' publications');
+  }
+  filters.hidden = false;
+  filters.addEventListener('input', filterPapers);
+  reset.addEventListener('click', () => {
+    query.value = year.value = type.value = '';
+    document.querySelectorAll('.paper-year details[open]').forEach(item => item.open = false);
+    filterPapers();
+    query.focus();
+  });
+  window.addEventListener('pageshow', filterPapers);
+}
+
+const contents = document.querySelector('.curriculum .contents');
+if (contents) {
+  const headings = [...document.querySelectorAll('.cv-text > h2[id]')];
+  const links = headings.map(heading => {
+    const link = document.createElement('a');
+    link.href = '#' + heading.id;
+    link.textContent = heading.textContent;
+    contents.append(link);
+    return link;
+  });
+  contents.hidden = false;
+  for (const heading of headings) {
+    const list = heading.nextElementSibling;
+    if (!list?.matches('ul') || list.children.length < 12) continue;
+    list.id = heading.id + '-entries';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-controls', list.id);
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.textContent = 'Collapse list';
+    toggle.addEventListener('click', () => {
+      list.hidden = !list.hidden;
+      toggle.setAttribute('aria-expanded', !list.hidden);
+      toggle.textContent = list.hidden ? 'Show all ' + list.children.length + ' entries' : 'Collapse list';
+    });
+    heading.after(toggle);
+  }
+  function showSection() {
+    const index = headings.findLastIndex(heading => heading.getBoundingClientRect().top <= 130);
+    links.forEach((link, i) => {
+      if (i === Math.max(0, index)) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', showSection, {passive: true});
+  showSection();
+}
