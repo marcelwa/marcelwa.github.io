@@ -2,10 +2,6 @@
    BASE ELEMENTS
    ========================================================================== */
 html {
-  /* sticky footer fix */
-  position: relative;
-  min-height: 100%;
-  
   scroll-behavior: smooth;
 }
 
@@ -14,15 +10,24 @@ body {
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
 
+  --masthead-height: #{$masthead-height};
   margin: 0;
-  padding: $masthead-height 0 0;
-  padding-bottom: 9em;
+  padding: var(--masthead-height) 0 0;
   font-family: $global-font-family;
   line-height: 1.5;
 
   &.overflow--hidden {
     /* when primary navigation is visible, the content in the background won't scroll */
     overflow: hidden;
+  }
+}
+
+@media screen {
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
   }
 }
 
