@@ -45,8 +45,21 @@ layout: default
       <div>
         <p class="entry-venue">{{ venue }}</p>
         <div itemprop="text">
-          {{ content }}
+          {% if page.paperurl %}
+            {% comment %}Give the legacy inline download a descriptive link without changing the abstract.{% endcomment %}
+            {% capture old_download %}Download <a href="{{ page.paperurl }}">here</a>{% endcapture %}
+            {% capture download %}<a href="{{ page.paperurl }}">Download paper (PDF)</a>{% endcapture %}
+            {{ content | replace: old_download, download }}
+          {% else %}
+            {{ content }}
+          {% endif %}
           {% if page.link %}<p><a href="{{ page.link }}">Event website</a></p>{% endif %}
+          {% if page.proceedingsurl %}
+            <p>
+              <a href="{{ page.proceedingsurl }}">Workshop proceedings (PDF)</a>
+              {% if page.programurl %}(<a href="{{ page.programurl }}">paper {{ page.paper_number }} in the program</a>){% endif %}
+            </p>
+          {% endif %}
         </div>
         {% if page.collection == 'publications' %}
           {% assign paper_link = page.paperurl %}

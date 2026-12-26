@@ -163,7 +163,8 @@ if (filters) {
   const papers = [...document.querySelectorAll('.paper-year article')].map(element => ({
     element,
     year: element.closest('.paper-year').dataset.year,
-    text: element.textContent.toLowerCase().replace(/\s+/g, ' ')
+    text: [...element.querySelectorAll(':scope > h3, :scope > p, .abstract')]
+      .map(field => field.textContent).join(' ').toLowerCase().replace(/\s+/g, ' ')
   }));
 
   function filterPapers() {

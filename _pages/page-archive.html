@@ -1,11 +1,13 @@
 ---
-layout: archive
+layout: directory
 title: "Page Archive"
+index_link: true
 permalink: /page-archive/
-author_profile: false
+redirect_from:
+  - /categories/
+  - /tags/
+  - /year-archive/
+  - /wordpress/blog-posts/
 ---
 
-{% include base_path %}
-{% for post in site.pages %}
-  {% include archive-single.html %}
-{% endfor %}
+{% include page-index.html %}

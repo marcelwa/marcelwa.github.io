@@ -199,9 +199,25 @@ strong, b { font-weight: 620; }
   .abstract, details p { margin: .6em 0; }
 }
 .paper-actions > a { float: right; margin-left: 1rem; }
-.directory > h2 { border-top: 1px solid var(--rule); padding-top: 1em; margin: 1em 0 .38em; font-size: 1.4rem; }
-.directory > h2 a { text-decoration: none; &:hover { text-decoration: underline; } }
+.directory > h2, .collections > h2 {
+  border-top: 1px solid var(--rule);
+  padding-top: 1em;
+  margin: 1em 0 .38em;
+  font-size: 1.4rem;
+  a { text-decoration: none; &:hover { text-decoration: underline; } }
+}
 .directory > p { max-width: 72ch; }
+.page-index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li { margin-bottom: .45rem; color: var(--quiet); }
+  a { text-decoration: none; &:hover { text-decoration: underline; } }
+}
+.site-pages {
+  columns: 3 12rem;
+  li { break-inside: avoid; }
+}
 
 // Individual publications, courses and talks share the directory grid.
 .entry {

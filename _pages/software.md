@@ -2,6 +2,8 @@
 layout: directory
 title: "Research software"
 permalink: /software/
+redirect_from:
+  - /portfolio/
 ---
 
 ## [fiction](https://github.com/cda-tum/fiction)

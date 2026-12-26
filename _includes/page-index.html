@@ -1,0 +1,11 @@
+<ul class="page-index site-pages">
+  {% for item in site.data.navigation.main %}
+    <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+  {% endfor %}
+  {% assign utility_pages = site.pages | where: 'index_link', true | sort: 'title' %}
+  {% for item in utility_pages %}
+    {% if item.url != page.url and item.title %}
+      <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+    {% endif %}
+  {% endfor %}
+</ul>

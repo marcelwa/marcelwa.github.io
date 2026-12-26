@@ -1,0 +1,12 @@
+{% for item in site.data.navigation.main %}
+  {% assign label = item.url | remove: '/' %}
+  {% assign collection = site.collections | where: 'label', label | first %}
+  {% if collection.output and collection.docs.size > 0 %}
+    <h2 id="{{ label }}"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h2>
+    <ul class="page-index">
+      {% for entry in collection.docs reversed %}
+        <li><a href="{{ entry.url | relative_url }}">{{ entry.title | markdownify | strip_html | strip }}</a>{% unless label == 'teaching' %} ({{ entry.date | date: '%Y' }}){% endunless %}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endfor %}
