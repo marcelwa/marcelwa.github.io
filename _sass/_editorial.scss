@@ -222,6 +222,8 @@ strong, b { font-weight: 620; }
   }
 }
 .cv-text {
+  --date-column: 7.8rem;
+  flex: 1;
   min-width: 0;
   h2 { margin: 1.55em 0 .7em; border-top: 1px solid var(--rule); padding-top: .92em; }
   h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
@@ -231,21 +233,29 @@ strong, b { font-weight: 620; }
     list-style: none;
     > li { margin-bottom: 1em; }
   }
-  ul ul { color: var(--quiet); font-size: .94rem; margin-top: .25em; padding-left: 1.3em; list-style-type: square; }
-  li p { margin: 0; }
-  .cv-year, > ul > .cv-entry {
+  ul ul, dd ul { color: var(--quiet); font-size: .94rem; margin: .25em 0 0; padding-left: 1.3em; list-style-type: square; }
+  li p, dd p { margin: 0; }
+  dl, .cv-year {
     display: grid;
-    grid-template-columns: 6rem minmax(0, 1fr);
+    grid-template-columns: var(--date-column) minmax(0, 1fr);
+    margin: 0;
   }
-  .cv-year {
-    h3 { margin: 0; color: var(--accent); font-variant-numeric: lining-nums; }
-    & + .cv-year { border-top: 1px solid var(--rule); padding-top: 1em; }
+  dt, .cv-year > h3 {
+    margin: 0;
+    color: var(--accent);
+    font: 570 .96rem/1.55 $text;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: normal;
+    break-after: avoid;
   }
+  dd { grid-column: 2; margin: 0 0 1em; }
+  dd > p { margin-top: .65em; }
+  dd dl { margin: .35em 0 0 calc(-1 * var(--date-column)); }
+  dd dl dd { color: var(--quiet); font-size: .94rem; margin-bottom: .45em; }
+  .cv-year + .cv-year { border-top: 1px solid var(--rule); padding-top: 1em; }
   .cv-entry {
     line-height: 1.4;
-    time, span { color: var(--quiet); font-size: .93rem; }
-    time { font-variant-numeric: tabular-nums; }
-    span { display: block; grid-column: 2; }
+    > span { display: block; color: var(--quiet); font-size: .93rem; }
     > strong, > a { color: var(--ink); font-weight: 570; }
     > a { text-decoration: none; &:hover { text-decoration: underline; } }
   }
@@ -325,8 +335,9 @@ strong, b { font-weight: 620; }
   .cv-columns { display: block; padding-top: 1rem; }
   .contents { position: static; columns: 2; margin-bottom: 1.8rem; max-height: none; }
   .contents a { break-inside: avoid; border: none; padding-left: 0; }
-  .cv-text .cv-year, .cv-text > ul > .cv-entry { display: block; }
-  .cv-text .cv-year h3, .cv-entry time { display: block; margin-bottom: .35em; }
+  .cv-text { --date-column: 0px; }
+  .cv-text dl, .cv-text .cv-year { display: block; }
+  .cv-text dt, .cv-text .cv-year > h3 { margin-bottom: .35em; }
   .credits { flex-direction: column; }
 }
 

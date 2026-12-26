@@ -1,5 +1,5 @@
-<li class="cv-entry">
-  <time datetime="{{ post.date | date: '%F' }}">{{ post.date | date: '%-d %b %Y' }}</time>
+{% assign venue_year = post.date | date: ' %Y' %}
+<dd class="cv-entry">
   <a href="{{ post.url | relative_url }}">{{ post.title | markdownify | strip_html }}</a>
-  <span>{{ post.type }} at {{ post.venue }}, {{ post.location }}</span>
-</li>
+  <span><time datetime="{{ post.date | date: '%F' }}">{{ post.date | date: '%-d %B' }}</time>, {{ post.type }} at {{ post.venue | remove: venue_year }}, {{ post.location }}</span>
+</dd>

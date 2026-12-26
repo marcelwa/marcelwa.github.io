@@ -1,7 +1,5 @@
+{% assign citation_year = post.date | date: ', %Y.' %}
 <li class="cv-entry">
-  {% unless include.grouped %}
-    <time datetime="{{ post.date | date: '%F' }}">{{ post.date | date: '%Y' }}</time>
-  {% endunless %}
   <a href="{{ post.url | relative_url }}">{{ post.title | markdownify | strip_html }}</a>
-  <span>{{ post.citation | default: post.venue }}</span>
+  <span>{{ post.citation | default: post.venue | replace: citation_year, '.' }}</span>
 </li>
