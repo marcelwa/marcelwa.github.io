@@ -1,0 +1,39 @@
+% Shared IEEE reference layout for the CV and standalone publication list.
+\usepackage[style=ieee, sorting=ydnt, backend=biber, maxnames=99, minnames=99, defernumbers=true, pagetracker=true]{biblatex}
+\addbibresource{bibliography.bib}
+\defbibheading{subbibliography}{\cvsubsection{#1}}
+\renewcommand{\bibfont}{\fontsize{10}{11.7}\selectfont\raggedright}
+\setlength{\bibitemsep}{4pt}
+\renewcommand*{\mkbibacro}[1]{#1}
+\AtBeginBibliography{\interlinepenalty=10000}
+% Group the IEEE references by year, repeating the year on a new page.
+\defbibenvironment{bibliography}
+  {\gdef\previousyear{}%
+   \list{%
+     \makebox[\labelwidth][l]{%
+       \ifboolexpr{test {\iffirstonpage} or not test {\iffieldequals{year}{\previousyear}}}
+         {\textcolor{accent}{\textbf{\thefield{year}}}}{}%
+       \savefield{year}{\previousyear}%
+       \hfill\textcolor{muted}{\mkbibbrackets{\printfield{labelnumber}}}}}
+     {\setlength{\leftmargin}{\datewidth}%
+      \setlength{\labelsep}{3mm}%
+      \setlength{\labelwidth}{\dimexpr\leftmargin-\labelsep}%
+      \setlength{\itemsep}{\bibitemsep}%
+      \setlength{\parsep}{0pt}}}
+  {\endlist}
+  {\item}
+\DeclareFieldFormat{note}{\textbf{\color{accent}#1}}
+\newcommand{\makeauthorbold}[1]{%
+  \DeclareNameFormat{author}{%
+    \ifthenelse{\equal{\namepartfamily}{#1}}%
+    {\textbf{\ifblank{\namepartgiven}{}{\namepartgiven\space}\namepartfamily}}%
+    {\ifblank{\namepartgiven}{}{\namepartgiven\space}\namepartfamily}%
+    \ifthenelse{\value{listcount}<\value{liststop}}%
+    {\addcomma\space}%
+    {}%
+    \ifthenelse{\value{listcount}=\value{liststop}\AND\ifmorenames}%
+    {\addcomma\space\bibstring{andothers}}%
+    {}%
+  }%
+}
+\makeauthorbold{Walter}

@@ -2,63 +2,11 @@
 %!TEX encoding = UTF-8 Unicode
 \documentclass{editorial-cv}
 \title{Curriculum Vitæ}
-\author{Marcel Walter}
-
-\usepackage[style=ieee, sorting=ydnt, backend=biber, maxnames=99, minnames=99, defernumbers=true, pagetracker=true]{biblatex}
-\addbibresource{bibliography.bib}
-\defbibheading{subbibliography}{\cvsubsection{#1}}
-\renewcommand{\bibfont}{\fontsize{10}{11.7}\selectfont\raggedright}
-\setlength{\bibitemsep}{4pt}
-\renewcommand*{\mkbibacro}[1]{#1}
-\AtBeginBibliography{\interlinepenalty=10000}
-% Group the IEEE references by year, repeating the year on a new page.
-\defbibenvironment{bibliography}
-  {\gdef\previousyear{}%
-   \list{%
-     \makebox[\labelwidth][l]{%
-       \ifboolexpr{test {\iffirstonpage} or not test {\iffieldequals{year}{\previousyear}}}
-         {\textcolor{accent}{\textbf{\thefield{year}}}}{}%
-       \savefield{year}{\previousyear}%
-       \hfill\textcolor{muted}{\mkbibbrackets{\printfield{labelnumber}}}}}
-     {\setlength{\leftmargin}{\datewidth}%
-      \setlength{\labelsep}{3mm}%
-      \setlength{\labelwidth}{\dimexpr\leftmargin-\labelsep}%
-      \setlength{\itemsep}{\bibitemsep}%
-      \setlength{\parsep}{0pt}}}
-  {\endlist}
-  {\item}
-\DeclareFieldFormat{note}{\textbf{\color{accent}#1}}
-\newcommand{\makeauthorbold}[1]{%
-  \DeclareNameFormat{author}{%
-    \ifthenelse{\equal{\namepartfamily}{#1}}%
-    {\textbf{\ifblank{\namepartgiven}{}{\namepartgiven\space}\namepartfamily}}%
-    {\ifblank{\namepartgiven}{}{\namepartgiven\space}\namepartfamily}%
-    \ifthenelse{\value{listcount}<\value{liststop}}%
-    {\addcomma\space}%
-    {}%
-    \ifthenelse{\value{listcount}=\value{liststop}\AND\ifmorenames}%
-    {\addcomma\space\bibstring{andothers}}%
-    {}%
-  }%
-}
-\makeauthorbold{Walter}
+\input{profile.tex}
+\input{publication-style.tex}
 
 \begin{document}
-\begin{minipage}[b]{.58\textwidth}
-  {\displayfont\fontsize{32}{36}\selectfont\color{ink}\cvname\par}
-  \vspace{5pt}
-  {\large Postdoctoral Researcher\\Senior Quantum Software Engineer\par}
-  {\color{muted}Munich, Germany}
-\end{minipage}%
-\begin{minipage}[b]{.42\textwidth}
-  \raggedleft
-  \href{mailto:marcel.walter@tum.de}{marcel.walter@tum.de}\\[3pt]
-  \href{https://marcelwa.github.io}{marcelwa.github.io}\\[3pt]
-  \href{https://github.com/marcelwa}{GitHub}\quad
-  \href{https://www.linkedin.com/in/dr-marcel-walter}{LinkedIn}\quad
-  \href{https://scholar.google.com/citations?user=8wD80wMAAAAJ}{Google Scholar}
-\end{minipage}\par
-
+\makeprofile
 \nocite{*}
 \input{cv/education.tex}
 \input{cv/experience.tex}

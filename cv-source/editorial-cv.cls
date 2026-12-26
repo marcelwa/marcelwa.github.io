@@ -3,6 +3,7 @@
 \LoadClass[a4paper,10pt]{article}
 \RequirePackage[margin=17mm,top=21mm,bottom=19mm,headheight=17pt,headsep=13pt,footskip=27pt]{geometry}
 \RequirePackage{fontspec,xcolor,enumitem,needspace,fancyhdr,multicol,etoolbox}
+\RequirePackage{accsupp}
 \RequirePackage[pdfusetitle]{hyperref}
 \defaultfontfeatures{Ligatures=TeX}
 \setmainfont{SourceSans3-Regular.otf}[
@@ -23,6 +24,20 @@
 \raggedbottom
 \AtBeginDocument{\color{body}}
 \newcommand{\cvname}{\@author}
+% Use the site's Font Awesome 6 glyphs. Each text label supplies the link name.
+% XeTeX probes for a space when loading fonts. These two contain only icons.
+\begingroup
+  \tracinglostchars=0
+  \global\font\solidicons="[../assets/webfonts/fa-solid-900.ttf]" at 10pt
+  \global\font\brandicons="[../assets/webfonts/fa-brands-400.ttf]" at 10pt
+\endgroup
+\newcommand{\contactlink}[4][\brandicons]{%
+  \href{#3}{%
+    \makebox[1.1em]{%
+      \BeginAccSupp{ActualText={}}%
+      #1\XeTeXglyph\XeTeXglyphindex "#2"%
+      \EndAccSupp{}}%
+    \hspace{.4em}#4}}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{{\displayfont\itshape\color{accent}\large MW}%
