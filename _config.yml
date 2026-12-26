@@ -221,17 +221,13 @@ defaults:
       path: ""
       type: teaching
     values:
-      layout: single
-      author_profile: true
-      comments: true
+      layout: entry
   # _publications
   - scope:
       path: ""
       type: publications
     values:
-      layout: single
-      author_profile: true
-      comments: true
+      layout: entry
   # _portfolio
   - scope:
       path: ""
@@ -245,8 +241,7 @@ defaults:
       path: ""
       type: talks
     values:
-      layout: talk
-      author_profile: true
+      layout: entry
 
 # Sass/SCSS
 sass:

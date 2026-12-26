@@ -1,0 +1,73 @@
+---
+layout: default
+---
+{% assign title = page.title %}
+{% case page.collection %}
+  {% when 'publications' %}
+    {% assign collection_label = 'publications' %}
+    {% assign previous_label = 'Previous paper' %}
+    {% assign next_label = 'Next paper' %}
+    {% assign date_label = page.date | date: '%Y' %}
+    {% assign venue = page.venue %}
+  {% when 'teaching' %}
+    {% assign collection_label = 'courses' %}
+    {% assign previous_label = 'Previous course' %}
+    {% assign next_label = 'Next course' %}
+    {% comment %}Use the teaching period from the title, as on the CV. The sort date may be different.{% endcomment %}
+    {% assign period = page.title | split: ' (' | last | remove: ')' %}
+    {% assign suffix = period | prepend: ' (' | append: ')' %}
+    {% assign start_year = period | slice: 0, 4 | plus: 0 %}
+    {% if start_year >= 1900 and page.title contains suffix %}
+      {% assign title = page.title | remove: suffix %}
+      {% assign date_label = period | replace: ' -- ', '–' %}
+    {% else %}
+      {% assign date_label = page.date | date: '%Y' %}
+    {% endif %}
+    {% capture venue %}{{ page.type }}, {{ page.venue }}{% endcapture %}
+  {% when 'talks' %}
+    {% assign collection_label = 'talks' %}
+    {% assign previous_label = 'Earlier talk' %}
+    {% assign next_label = 'Later talk' %}
+    {% assign date_label = page.date | date: '%-d %B %Y' %}
+    {% capture venue %}{{ page.type }} at {{ page.venue }}, {{ page.location }}{% endcapture %}
+{% endcase %}
+
+<main id="main" class="directory entry">
+  <a class="more" href="{{ page.collection | prepend: '/' | append: '/' | relative_url }}">All {{ collection_label }}</a>
+  <article itemscope itemtype="https://schema.org/CreativeWork">
+    <h1 itemprop="headline">{{ title | markdownify | strip_html | strip }}</h1>
+    <div class="activity">
+      {% if page.collection == 'teaching' %}
+        <span>{{ date_label }}</span>
+      {% else %}
+        <time itemprop="datePublished" datetime="{{ page.date | date: '%F' }}">{{ date_label }}</time>
+      {% endif %}
+      <div>
+        <p class="entry-venue">{{ venue }}</p>
+        <div itemprop="text">
+          {{ content }}
+          {% if page.link %}<p><a href="{{ page.link }}">Event website</a></p>{% endif %}
+        </div>
+        {% if page.collection == 'publications' %}
+          {% assign paper_link = page.paperurl %}
+          {% if paper_link and content contains paper_link %}{% assign paper_link = nil %}{% endif %}
+          {% include components/citations.html citation=page.citation paperurl=paper_link slidesurl=page.slidesurl bibtexurl=page.bibtexurl %}
+        {% endif %}
+      </div>
+    </div>
+  </article>
+  <nav aria-label="Other {{ collection_label }}">
+    {% if page.previous %}
+      <div class="activity">
+        <span>{{ previous_label }}</span>
+        <a rel="prev" href="{{ page.previous.url | relative_url }}">{{ page.previous.title | markdownify | strip_html | strip }}</a>
+      </div>
+    {% endif %}
+    {% if page.next %}
+      <div class="activity">
+        <span>{{ next_label }}</span>
+        <a rel="next" href="{{ page.next.url | relative_url }}">{{ page.next.title | markdownify | strip_html | strip }}</a>
+      </div>
+    {% endif %}
+  </nav>
+</main>
