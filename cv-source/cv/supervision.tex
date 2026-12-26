@@ -15,32 +15,10 @@
 %-------------------------------------------------------------------------------
 % Both candidates are at the same institution, so they share a single
 % institution/location header row instead of repeating it per student.
+\datedrow{}{\textbf{Technical University of Munich (TUM)}\quad Munich, Germany}
+\newcommand{\phdsubentry}[3]{\cventry{#1}{}{}{#2}{#3}}
+
 \begin{cventries}
-  \setlength\tabcolsep{0pt}
-  \setlength{\extrarowheight}{0pt}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
-    \entrytitlestyle{Technical University of Munich (TUM)} & \entrylocationstyle{Munich, Germany} \\
-  \end{tabular*}
-\end{cventries}
-
-% \cvsubentry's own conditional layout (position/description empty-checks)
-% breaks when the description contains a block environment like cvitems, so
-% the two rows are written out directly here instead of via that macro.
-% Styled like a normal \cventry's position/date + description rows (rather
-% than the smaller \cvsubentry style) so the students stay visually on par
-% with every other entry in the CV; only the repeated institution row is
-% dropped.
-\newcommand{\phdsubentry}[3]{%
-  \vspace{-0.5mm}
-  \setlength\tabcolsep{0pt}
-  \setlength{\extrarowheight}{0pt}
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
-    \entrypositionstyle{#1} & \entrydatestyle{#2} \\
-    \multicolumn{2}{L{\textwidth}}{\descriptionstyle{#3}}
-  \end{tabular*}%
-}
-
-\begin{cvsubentries}
 
 %---------------------------------------------------------
   \phdsubentry
@@ -67,7 +45,7 @@
     }
 
 %---------------------------------------------------------
-\end{cvsubentries}
+\end{cventries}
 
 
 %-------------------------------------------------------------------------------
@@ -82,63 +60,63 @@
 \begin{cvhonors}
 
 %---------------------------------------------------------
-  \cvhonor
+  \cvthesis
     {Michael Feldmeier (M.Sc.)} % Student
     {Exploring Feedback-Guided AIG Optimization to Align Logic Synthesis with Mapping Objectives} % Thesis
     {TUM} % Institution
     {2025} % Date(s)
 
 %---------------------------------------------------------
-  \cvhonor
+  \cvthesis
     {Danilo Quinci (M.Sc.)} % Student
     {Design of Standard Cell Libraries for Molecular Field-coupled Nanocomputing Design Automation} % Thesis
     {PoliTo} % Institution
     {2025} % Date(s)
 
 %---------------------------------------------------------
-  \cvhonor
+  \cvthesis
     {Felix Kiefhaber (B.Sc.)} % Student
     {Super-Tile Routing for Omnidirectional Information Flow in Silicon Dangling Bond Logic} % Thesis
     {TUM} % Institution
     {2025} % Date(s)
 
 %---------------------------------------------------------
-  \cvhonor
+  \cvthesis
     {Willem Lambooy (M.Sc.)} % Student
     {Hierarchically Bounded Composable Interactions: Applications and Extensions to Atom-Scale Logic Design} % Thesis
     {Radboud} % Institution
     {2024} % Date(s)
 
 %---------------------------------------------------------
-  \cvhonor
+  \cvthesis
     {Benjamin Hien (M.Sc.)} % Student
     {Signal Distribution Networks in Automatic QCA Standard-Cell Placement \& Routing} % Thesis
     {TUM} % Institution
     {2023} % Date(s)
 
 %---------------------------------------------------------
-  \cvhonor
+  \cvthesis
     {Isabella Venancia Gardner (B.Sc.)} % Student
     {Machine Learning for Electrostatic Ground State Simulation of Silicon Dangling Bond Logic} % Thesis
     {VU Amsterdam} % Institution
     {2023} % Date(s)
 
 %---------------------------------------------------------
-  \cvhonor
+  \cvthesis
     {Sophia Kuhn (B.Sc.)} % Student
     {Design Understanding f\"ur Quantum-dot Cellular Automata Layouts} % Thesis
     {Uni Bremen} % Institution
     {2021} % Date(s)
 
 %---------------------------------------------------------
-  \cvhonor
+  \cvthesis
     {Daniel Staack (B.Sc.)} % Student
     {Fehlerfindung in robotischen Pl\"anen mittels Fuzzing} % Thesis
     {Uni Bremen} % Institution
     {2021} % Date(s)
 
 %---------------------------------------------------------
-  \cvhonor
+  \cvthesis
     {Till Schlechtweg (B.Sc.)} % Student
     {Gate-level Placement f\"ur Field-coupled Nanocomputing unter Ber\"ucksichtigung von Clocking Constraints} % Thesis
     {Uni Bremen} % Institution
