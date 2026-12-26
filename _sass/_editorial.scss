@@ -246,7 +246,8 @@ strong, b { font-weight: 620; }
     time, span { color: var(--quiet); font-size: .93rem; }
     time { font-variant-numeric: tabular-nums; }
     span { display: block; grid-column: 2; }
-    a { color: var(--ink); font-weight: 570; text-decoration: none; &:hover { text-decoration: underline; } }
+    > strong, > a { color: var(--ink); font-weight: 570; }
+    > a { text-decoration: none; &:hover { text-decoration: underline; } }
   }
 }
 

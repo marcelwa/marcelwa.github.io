@@ -221,17 +221,28 @@ redirect_from:
 
 ## Challenges, Tutorials, and Contests
 
-* 2026: ISPD Contest (Participant and Mentor)
-  * Post-Placement Buffering and Sizing
-
-* 2024: IWLS Programming Contests (Participant and Mentor)
-  * Optimal synthesis of AIGs and XAIGs from truth table specifications
-
-* 2020: High Level Synthesis Tutorial by _Cadence_ @ DAC 2020
-  * Logic synthesis of a Convolutional Neural Network that serves as an AI Accelerator for Image Recognition (cf. the [issued badge](https://www.credly.com/badges/2533bfee-654b-4a28-9ef9-d44b68903ea5))
-
-* 2016: Bremen Big Data Challenge
-  * Applied machine learning on _League of Legends_ statistics to predict winning teams
+<ul>
+  <li class="cv-entry">
+    <time>2026</time>
+    <strong>ISPD Contest (Participant and Mentor)</strong>
+    <span>Post-Placement Buffering and Sizing</span>
+  </li>
+  <li class="cv-entry">
+    <time>2024</time>
+    <strong>IWLS Programming Contests (Participant and Mentor)</strong>
+    <span>Optimal synthesis of AIGs and XAIGs from truth table specifications</span>
+  </li>
+  <li class="cv-entry">
+    <time>2020</time>
+    <strong>High Level Synthesis Tutorial by <em>Cadence</em> @ DAC 2020</strong>
+    <span>Logic synthesis of a Convolutional Neural Network that serves as an AI Accelerator for Image Recognition (cf. the <a href="https://www.credly.com/badges/2533bfee-654b-4a28-9ef9-d44b68903ea5">issued badge</a>)</span>
+  </li>
+  <li class="cv-entry">
+    <time>2016</time>
+    <strong>Bremen Big Data Challenge</strong>
+    <span>Applied machine learning on <em>League of Legends</em> statistics to predict winning teams</span>
+  </li>
+</ul>
 
 ## Conference and Journal Publications
 
