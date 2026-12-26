@@ -13,12 +13,6 @@ layout: default
           {{ content }}
           {% if page.link %}<p><a href="{{ page.link }}">Event website</a></p>{% endif %}
         </div>
-        {% if page.share %}
-          <details class="talk-share">
-            <summary>Share this talk</summary>
-            {% include social-share.html %}
-          </details>
-        {% endif %}
       </div>
     </div>
   </article>

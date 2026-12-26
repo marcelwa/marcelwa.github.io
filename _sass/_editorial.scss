@@ -210,22 +210,6 @@ strong, b { font-weight: 620; }
   nav .activity { padding-block: 1rem; }
   nav a { display: block; font-weight: 570; text-decoration: none; &:hover { text-decoration: underline; } }
 }
-.talk-share {
-  summary { width: fit-content; cursor: pointer; color: var(--accent); font-weight: 570; font-size: .91rem; }
-  summary:hover { text-decoration: underline; }
-  .page__share { margin-top: .5em; padding: 0; border: 0; }
-  .page__share-title { display: none; }
-  .page__share .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    gap: .3em;
-    padding: 0 .4em;
-    color: var(--accent) !important;
-  }
-}
 
 // Keep heading IDs as jump targets without tab stops for empty Kramdown links.
 .directory, .cv-text {
@@ -307,9 +291,6 @@ strong, b { font-weight: 620; }
 }
 .sidebar p, .sidebar li { font: 400 .9rem/1.4 $text; }
 .sidebar .social-icons i { color: var(--quiet) !important; }
-.page__share .btn { font: 500 .85rem $text; background: transparent; padding: 0 .5rem 0 0; color: var(--accent); }
-.page__share .btn:visited { color: var(--accent); }
-.page__share .btn:hover { color: var(--ink); background: transparent; text-decoration: underline; }
 .page__footer {
   color: var(--quiet);
   background: transparent;
