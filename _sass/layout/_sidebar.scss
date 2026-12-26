@@ -245,6 +245,10 @@
   }
 }
 
+.author__urls-wrapper button[aria-expanded="true"] + .author__urls {
+  display: block;
+}
+
 .author__urls {
   display: none;
   position: absolute;

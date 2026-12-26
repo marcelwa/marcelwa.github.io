@@ -30,13 +30,12 @@ layout: default
           {% if page.read_time %}
             <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}
-        {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
-        {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i>Date:</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
-        {% endif %}
-        {% if page.talk_type %}<p>{{page.talk_type}} at {{ page.venue }},  {{page.location}} {% endif %}
-
+          {% if page.date %}
+            <p class="page__date"><time datetime="{{ page.date | date: '%F' }}">{{ page.date | date: '%-d %B %Y' }}</time></p>
+          {% endif %}
+          {% if page.venue %}
+            <p>{% if page.type %}{{ page.type }} at {% endif %}{{ page.venue }}{% if page.location %}, {{ page.location }}{% endif %}</p>
+          {% endif %}
         </header>
       {% endunless %}
 

@@ -202,6 +202,11 @@ strong, b { font-weight: 620; }
 .directory > h2 a { text-decoration: none; &:hover { text-decoration: underline; } }
 .directory > p { max-width: 72ch; }
 
+// Keep heading IDs as jump targets without tab stops for empty Kramdown links.
+.directory, .cv-text {
+  :is(h2, h3)[id] > a[href^="#"]:empty { display: none; }
+}
+
 // CV
 .cv-columns { display: flex; gap: 6%; align-items: start; border-top: 1px solid var(--rule); padding-top: 1.8rem; }
 .contents {
@@ -264,6 +269,17 @@ strong, b { font-weight: 620; }
 .sidebar { font-family: $text; }
 .sidebar .author__name { font: 570 1.2rem $book; }
 .sidebar .author__avatar img { max-width: 140px; padding: 0; border: none; }
+.author__urls-wrapper button {
+  font: 570 .9rem $text;
+  white-space: nowrap;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: .5em .7em;
+  cursor: pointer;
+  &:hover, &[aria-expanded="true"] { border-color: currentColor; }
+}
 .sidebar p, .sidebar li { font: 400 .9rem/1.4 $text; }
 .sidebar .social-icons i { color: var(--quiet) !important; }
 .page__share .btn { font: 500 .85rem $text; background: transparent; padding: 0 .5rem 0 0; color: var(--accent); }

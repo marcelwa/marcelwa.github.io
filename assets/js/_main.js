@@ -138,17 +138,18 @@ $(document).ready(function () {
   // Enable the theme toggle
   $('#theme-toggle').on('click', toggleTheme);
 
-  // Follow menu drop down
-  $(".author__urls-wrapper button").on("click", function () {
-    $(".author__urls").fadeToggle("fast", function () { });
-    $(".author__urls-wrapper button").toggleClass("open");
-  });
-
-  // Restore the follow menu if toggled on a window resize
-  jQuery(window).on('resize', function () {
-    if ($('.author__urls.social-icons').css('display') == 'none' && $(window).width() >= scssLarge) {
-      $(".author__urls").css('display', 'block')
-    }
+  // CSS keeps the profile links visible on desktop regardless of the mobile toggle.
+  document.querySelectorAll('.author__urls-wrapper').forEach(wrapper => {
+    const button = wrapper.querySelector('button');
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true');
+    });
+    wrapper.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true' && button.offsetWidth) {
+        button.setAttribute('aria-expanded', 'false');
+        button.focus();
+      }
+    });
   });
 
 });

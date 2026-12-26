@@ -16,7 +16,8 @@ layout: compress
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 
-    {{ content }}
+    {% comment %}Upgrade legacy file links in both Markdown and generated download links.{% endcomment %}
+    {{ content | replace: 'href="http://marcelwa.github.io/files/', 'href="https://marcelwa.github.io/files/' }}
 
     <div class="page__footer">
       <footer>

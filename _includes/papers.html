@@ -35,7 +35,7 @@
         <h3><a href="{{ paper.url | relative_url }}">{{ paper.title | markdownify | strip_html }}</a></h3>
         <p>{{ venue }}</p>
         <div class="paper-actions">
-          {% if paper.paperurl %}<a href="{{ paper.paperurl | replace: 'http://marcelwa.github.io/', 'https://marcelwa.github.io/' }}">PDF</a>{% endif %}
+          {% if paper.paperurl %}<a href="{{ paper.paperurl }}">PDF</a>{% endif %}
           <details>
             <summary>Abstract</summary>
             <div class="abstract">{{ paper.content | split: '<p>Download ' | first }}</div>
