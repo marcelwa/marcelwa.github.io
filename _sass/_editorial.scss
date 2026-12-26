@@ -5,7 +5,8 @@
       font-family: $family;
       font-style: $style;
       font-weight: 200 900;
-      font-display: swap;
+      // Avoid replacing visible text if the font misses the initial render.
+      font-display: optional;
       src: url("../fonts/#{$family}-latin-wght-#{$style}.woff2") format("woff2");
     }
   }
@@ -139,7 +140,7 @@ strong, b { font-weight: 620; }
   margin-top: 1.05rem;
   font-size: .88rem;
   a { display: inline-flex; gap: .34rem; align-items: center; white-space: nowrap; }
-  i { font-size: 1.08em; }
+  i { width: 1.15em; text-align: center; font-size: 1.08em; }
 }
 .profile-body {
   padding-top: 2.1rem;
