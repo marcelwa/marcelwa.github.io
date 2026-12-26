@@ -76,6 +76,8 @@ redirect_from:
 
 ## Honors and Awards
 
+* **2027 IEEE NTC Early Career Award** for service to the IEEE Nanotechnology Council and contributions to design automation and physical simulation that enable scalable, verifiable, and fabricable circuits for atomic-scale computing
+
 * IEEE NANO 2025 Best Student Paper Award: **"Building a Machine Learning Accelerator with Silicon Dangling Bonds: From Verilog to Quantum Dot Layout"** (cf. conference website's [excerpt](https://marcelwa.github.io/files/2025_IEEE_NANO_Best_Student_Paper_Award.png) and the respective [paper](https://marcelwa.github.io/files/2025_007.pdf))
 
 * LASCAS 2025 Best Paper Award Candidate: **"Physical Design for Field-coupled Nanocomputing with Discretionary Cost Objectives"** (cf. the conference program's [excerpt](https://marcelwa.github.io/files/2025_LASCAS_Best_Paper_Candidate.jpg) and the respective [paper](https://marcelwa.github.io/files/2025_001.pdf))
