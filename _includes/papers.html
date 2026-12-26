@@ -35,22 +35,24 @@
         <h3><a href="{{ paper.url | relative_url }}">{{ paper.title | markdownify | strip_html }}</a></h3>
         <p>{{ venue }}</p>
         {% assign abstract = paper.content | split: '<p>Download ' | first | strip %}
-        <div class="paper-actions">
-          <div class="paper-links">
-            {% if paper.paperurl %}
-              <a href="{{ paper.paperurl }}" aria-label="PDF of {{ paper.title | escape }}">PDF</a>
-            {% elsif paper.proceedingsurl %}
-              <a href="{{ paper.proceedingsurl }}" aria-label="Proceedings for {{ paper.venue | escape }} {{ year.name }}">Proceedings</a>
-            {% endif %}
-            {% include components/paper-links.html paper=paper %}
-          </div>
-          {% if abstract != '' %}
-            <details>
-              <summary>Abstract</summary>
-              <div class="abstract">{{ abstract }}</div>
-            </details>
+        {% capture paper_links %}
+          {% if paper.paperurl %}
+            <a href="{{ paper.paperurl }}" aria-label="PDF of {{ paper.title | escape }}">PDF</a>
           {% endif %}
-        </div>
+          {% include components/paper-links.html paper=paper %}
+        {% endcapture %}
+        {% assign paper_links = paper_links | strip %}
+        {% if paper_links != '' or abstract != '' %}
+          <div class="paper-actions">
+            {% if paper_links != '' %}<div class="paper-links">{{ paper_links }}</div>{% endif %}
+            {% if abstract != '' %}
+              <details>
+                <summary>Abstract</summary>
+                <div class="abstract">{{ abstract }}</div>
+              </details>
+            {% endif %}
+          </div>
+        {% endif %}
         {% if paper.citation %}<details><summary>Citation</summary><p>{{ paper.citation }}</p></details>{% endif %}
       </article>
     {% endfor %}

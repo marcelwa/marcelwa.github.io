@@ -9,9 +9,6 @@ Recommended citation: {{ include.citation }}<br />
 {% if include.slidesurl %}
 {% capture block %}{{ block }}<a href="{{ include.slidesurl }}">Download Slides</a> | {% endcapture %}
 {% endif %}
-{% if include.bibtexurl %}
-{% capture block %}{{ block }}<a href="{{ include.bibtexurl }}">Download BibTeX</a> | {% endcapture %}
-{% endif %}
 {% comment %}Remove the trailing separator before displaying the links.{% endcomment %}
 {% if block.size > 0 %}
 {% assign length = block.size | minus: 3 %}

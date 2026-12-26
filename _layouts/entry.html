@@ -55,18 +55,15 @@ layout: default
             {{ content }}
           {% endif %}
           {% if page.link %}<p><a href="{{ page.link }}">Event website</a></p>{% endif %}
-          {% if page.proceedingsurl %}
-            <p>
-              <a href="{{ page.proceedingsurl }}">Workshop proceedings (PDF)</a>
-              {% if page.programurl %}(<a href="{{ page.programurl }}">paper {{ page.paper_number }} in the program</a>){% endif %}
-            </p>
+          {% if page.programurl %}
+            <p><a href="{{ page.programurl }}">Paper {{ page.paper_number }} in the workshop program</a></p>
           {% endif %}
         </div>
         {% if page.collection == 'publications' %}
           {% assign paper_link = page.paperurl %}
           {% if paper_link and content contains paper_link %}{% assign paper_link = nil %}{% endif %}
           {% include components/citations.html citation=page.citation paperurl=paper_link slidesurl=page.slidesurl %}
-          {% if page.website or page.doi or page.arxiv or page.bibtexurl %}
+          {% if page.website or page.arxiv %}
             <div class="paper-links">{% include components/paper-links.html paper=page %}</div>
           {% endif %}
         {% endif %}
