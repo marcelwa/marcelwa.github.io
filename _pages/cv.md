@@ -150,24 +150,21 @@ redirect_from:
 2026
 : **Dr. Jan Drewniok** (Technical University of Munich, _summa cum laude_)
   * Thesis: _Design and Simulation of Atomic-Scale Computing: A Comprehensive Framework for Physical Simulation, Logic Design, Logic Analysis, and Circuit Design_
+  * Honors and Awards:
 
-  **Honors and Awards**
+    2026
+    : IEEE Nanotechnology Council (NTC) Best PhD Thesis Award
 
-  2026
-  : IEEE Nanotechnology Council (NTC) Best PhD Thesis Award
+    2025
+    : DATE Best Poster Award at the PhD Forum
+    : IEEE NANO Student Design Competition Winner: **"NanoLogic: An Educational App for Atomic-Scale Computing"**
 
-  2025
-  : DATE Best Poster Award at the PhD Forum
-  : IEEE NANO Student Design Competition Winner: **"NanoLogic: An Educational App for Atomic-Scale Computing"**
-
-2026
 : **Dr. Simon Hofmann** (Technical University of Munich, _summa cum laude_)
   * Thesis: _Physical Design for Field-coupled Nanocomputing_
+  * Honors and Awards:
 
-  **Honors and Awards**
-
-  2025
-  : LASCAS Best Paper Award Candidate: **"Physical Design for Field-coupled Nanocomputing with Discretionary Cost Objectives"**
+    2025
+    : LASCAS Best Paper Award Candidate: **"Physical Design for Field-coupled Nanocomputing with Discretionary Cost Objectives"**
 
 ### Bachelor's and Master's Theses (selection)
 
