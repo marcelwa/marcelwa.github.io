@@ -3,7 +3,7 @@
 \addbibresource{bibliography.bib}
 \defbibheading{subbibliography}{\cvsubsection{#1}}
 \renewcommand{\bibfont}{\fontsize{10}{11.7}\selectfont\raggedright}
-\setlength{\bibitemsep}{4pt}
+\setlength{\bibitemsep}{3.25pt}
 \renewcommand*{\mkbibacro}[1]{#1}
 \AtBeginBibliography{\interlinepenalty=10000}
 % Group the IEEE references by year, repeating the year on a new page.
@@ -23,6 +23,7 @@
   {\endlist}
   {\item}
 \DeclareFieldFormat{note}{\textbf{\color{accent}#1}}
+\DeclareFieldFormat[inproceedings]{url}{\href{#1}{Proceedings}}
 \newcommand{\makeauthorbold}[1]{%
   \DeclareNameFormat{author}{%
     \ifthenelse{\equal{\namepartfamily}{#1}}%

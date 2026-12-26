@@ -1,0 +1,4 @@
+{% if include.paper.website %}<a href="{{ include.paper.website }}">Website</a>{% endif %}
+{% if include.paper.doi %}<a href="https://doi.org/{{ include.paper.doi }}">DOI</a>{% endif %}
+{% if include.paper.arxiv %}<a href="https://arxiv.org/abs/{{ include.paper.arxiv }}">arXiv</a>{% endif %}
+{% if include.paper.bibtexurl %}<a href="{{ include.paper.bibtexurl | relative_url }}" download aria-label="BibTeX for {{ include.paper.title | escape }}">BibTeX</a>{% endif %}

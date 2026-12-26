@@ -43,8 +43,9 @@ layout: default
         <time itemprop="datePublished" datetime="{{ page.date | date: '%F' }}">{{ date_label }}</time>
       {% endif %}
       <div>
-        <p class="entry-venue">{{ venue }}</p>
+        <p class="entry-venue">{{ venue }}{% if page.pages %}, p. {{ page.pages }}{% endif %}</p>
         <div itemprop="text">
+          {% if page.authors %}<p>{{ page.authors }}</p>{% endif %}
           {% if page.paperurl %}
             {% comment %}Give the legacy inline download a descriptive link without changing the abstract.{% endcomment %}
             {% capture old_download %}Download <a href="{{ page.paperurl }}">here</a>{% endcapture %}
@@ -64,7 +65,10 @@ layout: default
         {% if page.collection == 'publications' %}
           {% assign paper_link = page.paperurl %}
           {% if paper_link and content contains paper_link %}{% assign paper_link = nil %}{% endif %}
-          {% include components/citations.html citation=page.citation paperurl=paper_link slidesurl=page.slidesurl bibtexurl=page.bibtexurl %}
+          {% include components/citations.html citation=page.citation paperurl=paper_link slidesurl=page.slidesurl %}
+          {% if page.website or page.doi or page.arxiv or page.bibtexurl %}
+            <div class="paper-links">{% include components/paper-links.html paper=page %}</div>
+          {% endif %}
         {% endif %}
       </div>
     </div>

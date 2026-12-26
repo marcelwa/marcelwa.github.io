@@ -34,16 +34,22 @@
       <article class="record" data-type="{{ type }}">
         <h3><a href="{{ paper.url | relative_url }}">{{ paper.title | markdownify | strip_html }}</a></h3>
         <p>{{ venue }}</p>
+        {% assign abstract = paper.content | split: '<p>Download ' | first | strip %}
         <div class="paper-actions">
-          {% if paper.paperurl %}
-            <a href="{{ paper.paperurl }}" aria-label="PDF of {{ paper.title | escape }}">PDF</a>
-          {% elsif paper.proceedingsurl %}
-            <a href="{{ paper.proceedingsurl }}" aria-label="Proceedings for {{ paper.venue | escape }} {{ year.name }}">Proceedings</a>
+          <div class="paper-links">
+            {% if paper.paperurl %}
+              <a href="{{ paper.paperurl }}" aria-label="PDF of {{ paper.title | escape }}">PDF</a>
+            {% elsif paper.proceedingsurl %}
+              <a href="{{ paper.proceedingsurl }}" aria-label="Proceedings for {{ paper.venue | escape }} {{ year.name }}">Proceedings</a>
+            {% endif %}
+            {% include components/paper-links.html paper=paper %}
+          </div>
+          {% if abstract != '' %}
+            <details>
+              <summary>Abstract</summary>
+              <div class="abstract">{{ abstract }}</div>
+            </details>
           {% endif %}
-          <details>
-            <summary>Abstract</summary>
-            <div class="abstract">{{ paper.content | split: '<p>Download ' | first }}</div>
-          </details>
         </div>
         {% if paper.citation %}<details><summary>Citation</summary><p>{{ paper.citation }}</p></details>{% endif %}
       </article>
