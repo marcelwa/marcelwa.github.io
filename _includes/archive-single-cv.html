@@ -1,5 +1,7 @@
 <li class="cv-entry">
-  <time datetime="{{ post.date | date: '%F' }}">{{ post.date | date: '%Y' }}</time>
+  {% unless include.grouped %}
+    <time datetime="{{ post.date | date: '%F' }}">{{ post.date | date: '%Y' }}</time>
+  {% endunless %}
   <a href="{{ post.url | relative_url }}">{{ post.title | markdownify | strip_html }}</a>
   <span>{{ post.citation | default: post.venue }}</span>
 </li>

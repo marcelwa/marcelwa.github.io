@@ -235,6 +235,15 @@ redirect_from:
 
 ## Conference and Journal Publications
 
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
+{% assign publications = site.publications | sort: 'date' | reverse %}
+{% assign years = publications | group_by_exp: "paper", "paper.date | date: '%Y'" %}
+{% for year in years %}
+<section class="cv-year">
+  <h3 id="publications-{{ year.name }}">{{ year.name }}</h3>
+  <ul>
+    {% for post in year.items %}
+      {% include archive-single-cv.html grouped=true %}
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}

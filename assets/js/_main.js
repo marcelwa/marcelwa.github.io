@@ -204,22 +204,6 @@ if (contents) {
     return link;
   });
   contents.hidden = false;
-  for (const heading of headings) {
-    const list = heading.nextElementSibling;
-    if (!list?.matches('ul') || list.children.length < 12) continue;
-    list.id = heading.id + '-entries';
-    const toggle = document.createElement('button');
-    toggle.type = 'button';
-    toggle.setAttribute('aria-controls', list.id);
-    toggle.setAttribute('aria-expanded', 'true');
-    toggle.textContent = 'Collapse list';
-    toggle.addEventListener('click', () => {
-      list.hidden = !list.hidden;
-      toggle.setAttribute('aria-expanded', !list.hidden);
-      toggle.textContent = list.hidden ? 'Show all ' + list.children.length + ' entries' : 'Collapse list';
-    });
-    heading.after(toggle);
-  }
   function showSection() {
     const index = headings.findLastIndex(heading => heading.getBoundingClientRect().top <= 130);
     links.forEach((link, i) => {
